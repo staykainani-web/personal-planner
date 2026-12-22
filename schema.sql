@@ -54,3 +54,9 @@ create policy "own tasks" on tasks for all using (user_id = auth.uid()) with che
 create policy "own events" on events for all using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "own reminders" on reminders for all using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "own bucket items" on bucket_items for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Permissions: let logged-in users reach the tables (RLS above limits them to their own rows)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete
+  on public.tasks, public.events, public.reminders, public.bucket_items, public.profiles
+  to authenticated;

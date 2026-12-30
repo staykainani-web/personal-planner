@@ -35,7 +35,7 @@ A personal productivity app for managing your calendar, reminders, tasks, timers
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/personal-planner.git
+git clone https://github.com/staykainani-web/personal-planner.git
 cd personal-planner
 npm install
 ```
